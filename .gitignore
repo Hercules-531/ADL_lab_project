@@ -1,0 +1,5 @@
+/data/
+/tmp/
+/results/test_predictions.csv
+/.venv/
+__pycache__/

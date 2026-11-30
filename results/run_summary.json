@@ -1,0 +1,97 @@
+{
+  "hourly_records": 842160,
+  "cities": 29,
+  "first_observation": "2022-08-05",
+  "last_observation": "2025-11-26",
+  "device": "cpu",
+  "torch": "2.15.0+cpu",
+  "features": [
+    "US_AQI",
+    "PM2_5_ugm3",
+    "PM10_ugm3",
+    "NO2_ugm3",
+    "SO2_ugm3",
+    "O3_ugm3",
+    "CO_ugm3",
+    "Temp_2m_C",
+    "Humidity_Percent",
+    "Wind_Speed_10m_kmh",
+    "Precipitation_mm",
+    "Latitude",
+    "Longitude"
+  ],
+  "hours": 48,
+  "days": 14,
+  "min_hours": 18,
+  "hidden_size": 32,
+  "batch_size": 256,
+  "learning_rate": 0.001,
+  "epochs": 20,
+  "patience": 4,
+  "seed": 42,
+  "splits": {
+    "Train": {
+      "count": 19778,
+      "start": "2022-08-19",
+      "end": "2024-06-30"
+    },
+    "Validation": {
+      "count": 5336,
+      "start": "2024-07-01",
+      "end": "2024-12-31"
+    },
+    "Test": {
+      "count": 9570,
+      "start": "2025-01-01",
+      "end": "2025-11-26"
+    }
+  },
+  "models": {
+    "Persistence": {
+      "validation": {
+        "mae": 10.685813332604862,
+        "rmse": 15.123970879220623
+      },
+      "test": {
+        "mae": 16.19546749828502,
+        "rmse": 52.09994127814331
+      }
+    },
+    "Two-branch GRU": {
+      "best_epoch": 19,
+      "parameters": 9089,
+      "validation": {
+        "mae": 4.735135492356284,
+        "rmse": 6.518986469269185
+      },
+      "test": {
+        "mae": 9.675408677845539,
+        "rmse": 46.39505770258422
+      }
+    },
+    "Hourly-only GRU": {
+      "best_epoch": 15,
+      "parameters": 4545,
+      "validation": {
+        "mae": 4.9600474471631255,
+        "rmse": 6.6984024406119
+      },
+      "test": {
+        "mae": 10.115225612357367,
+        "rmse": 48.38987179599529
+      }
+    },
+    "Daily-only GRU": {
+      "best_epoch": 20,
+      "parameters": 4545,
+      "validation": {
+        "mae": 6.3291773474377315,
+        "rmse": 8.618410999086816
+      },
+      "test": {
+        "mae": 11.58337744191647,
+        "rmse": 48.10754415769745
+      }
+    }
+  }
+}
